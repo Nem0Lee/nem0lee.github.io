@@ -6,21 +6,4 @@ declare module '*.vue' {
   export default component
 }
 
-declare global {
-  interface Window {
-    pagefind?: {
-      init: () => Promise<void>
-      search: (query: string) => Promise<{
-        results: Array<{
-          data: () => Promise<{
-            url: string
-            excerpt: string
-            meta: { title?: string; image?: string }
-          }>
-        }>
-      }>
-    }
-  }
-}
-
 export {}

@@ -26,10 +26,3 @@ export interface ContentEntry {
   readingTime: number
   text: string
 }
-
-export interface SearchItem {
-  title: string
-  url: string
-  excerpt: string
-  kind?: ContentKind
-}

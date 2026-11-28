@@ -8,9 +8,9 @@
       <div class="footer-links">
         <div>
           <span>探索</span>
-          <RouterLink to="/articles">全部文章</RouterLink>
+          <RouterLink to="/articles">全部小记</RouterLink>
           <RouterLink to="/notes">学习笔记</RouterLink>
-          <RouterLink to="/search">站内搜索</RouterLink>
+          <RouterLink to="/about">关于我</RouterLink>
         </div>
         <div>
           <span>连接</span>

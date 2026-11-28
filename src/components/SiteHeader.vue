@@ -7,10 +7,8 @@ const route = useRoute()
 const menuOpen = ref(false)
 const { isDark, toggleTheme } = useTheme()
 const navItems = [
-  { label: '首页', to: '/blog', match: '/blog' },
-  { label: '文章', to: '/articles', match: '/articles|/posts' },
+  { label: '小记', to: '/articles', match: '/articles|/posts' },
   { label: '笔记', to: '/notes', match: '/notes' },
-  { label: '简历', to: '/resume', match: '/resume' },
   { label: '关于', to: '/about', match: '/about' },
 ]
 
@@ -42,9 +40,6 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
       </nav>
 
       <div class="header-actions">
-        <RouterLink class="icon-button" to="/search" aria-label="搜索文章和笔记" title="搜索">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
-        </RouterLink>
         <button class="icon-button" type="button" :aria-label="isDark ? '切换到浅色模式' : '切换到深色模式'" :title="isDark ? '浅色模式' : '深色模式'" @click="toggleTheme">
           <svg v-if="isDark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
           <svg v-else viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.2A8.5 8.5 0 0 1 8.8 4 8.5 8.5 0 1 0 20 15.2Z"/></svg>

@@ -70,7 +70,7 @@ onBeforeUnmount(() => window.removeEventListener('scroll', updateProgress))
     <template v-if="entry">
       <article>
         <header class="article-hero container-narrow">
-          <RouterLink :to="backPath" class="back-link">← 返回{{ kind === 'post' ? '文章列表' : '笔记花园' }}</RouterLink>
+          <RouterLink :to="backPath" class="back-link">← 返回{{ kind === 'post' ? '小记列表' : '笔记列表' }}</RouterLink>
           <div class="article-hero-meta">
             <span>{{ entry.category }}</span>
             <span v-if="entry.series">{{ entry.series }}</span>
