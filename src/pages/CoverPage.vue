@@ -31,10 +31,7 @@ useHead({
       </div>
 
       <div class="lemon-visual" aria-hidden="true">
-        <div class="lemon-body">
-          <i></i><i></i><i></i><i></i><i></i><i></i>
-          <span>nemo</span>
-        </div>
+        <img class="lemon-photo" src="/images/lemon.png" alt="" />
       </div>
     </section>
 

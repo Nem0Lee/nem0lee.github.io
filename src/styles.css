@@ -564,41 +564,52 @@ svg { display: block; }
 .about-contact-simple { border-bottom: 0; padding-bottom: 0; }
 @media (max-width: 700px) { .about-simple-header { grid-template-columns: 120px 1fr; gap: 25px; } .lemon-portrait { font-size: 46px; } .about-actions { flex-direction: column; align-items: flex-start; gap: 14px; } }
 
-/* Lemon cover */
+/* Lemon cover —— 独立覆盖旧深色封面规则，不继承其绝对定位与文字阴影 */
 .lemon-cover { background: #f8f6ec; color: #233327; }
 .lemon-cover::before, .lemon-cover::after { display: none; }
-.lemon-dots { position: absolute; inset: 0; opacity: .34; pointer-events: none; background-image: radial-gradient(circle at center, #e1c764 1px, transparent 1.5px); background-size: 34px 34px; }
-.lemon-header { border-bottom: 0; color: #233327; }
+.lemon-dots { position: absolute; inset: 0; opacity: .32; pointer-events: none; background-image: radial-gradient(circle at center, #e1c764 1px, transparent 1.5px); background-size: 34px 34px; }
+
+.lemon-cover .cover-header { display: flex; justify-content: space-between; align-items: center; gap: 18px; padding: 30px 48px; border-bottom: 0; color: #233327; }
 .lemon-logo { font-family: var(--font-serif); font-size: 28px; font-weight: 500; letter-spacing: -.04em; text-transform: lowercase; }
 .lemon-logo span { color: #d6a926; }
-.lemon-cover .cover-github { border-bottom-color: rgba(35,51,39,.3); }
-.lemon-content { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(280px, .9fr); align-items: center; gap: 80px; }
-.lemon-copy { position: relative; z-index: 1; max-width: 560px; }
+.lemon-cover .cover-github { flex: none; justify-self: auto; border-bottom-color: rgba(35,51,39,.3); color: #4e5949; white-space: nowrap; }
+
+.lemon-cover .cover-content { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .78fr); align-items: center; justify-content: normal; gap: clamp(32px, 5vw, 72px); width: min(1240px, calc(100% - 96px)); min-height: 100svh; margin: auto; padding: 120px 0 100px; }
+.lemon-copy { position: relative; z-index: 1; min-width: 0; max-width: 640px; }
 .lemon-eyebrow { color: #9a8427; }
 .lemon-eyebrow span { background: #d6a926; }
-.lemon-content h1 { margin: 0 0 20px; color: #203126; font-family: var(--font-serif); font-size: clamp(92px, 13vw, 190px); font-weight: 500; letter-spacing: -.08em; line-height: .9; }
-.lemon-content h1 span { color: #d6a926; }
-.lemon-subtitle { margin: 0 0 12px; font-family: var(--font-serif); font-size: clamp(24px, 3vw, 36px); line-height: 1.5; }
-.lemon-cover .cover-description { width: min(430px, 100%); margin: 0 0 42px; color: #66705f; font-size: 14px; }
-.lemon-enter { position: static; display: inline-flex; }
+.lemon-cover .cover-content h1 { display: block; margin: 0 0 22px; color: #203126; text-shadow: none; font-family: var(--font-serif); font-size: clamp(76px, 11.5vw, 168px); font-weight: 500; letter-spacing: -.075em; line-height: .92; }
+.lemon-cover .cover-content h1 span { color: #d6a926; -webkit-text-stroke: 0; }
+.lemon-cover .cover-content h1 span:last-child { margin-left: 0; }
+.lemon-subtitle { margin: 0 0 12px; font-family: var(--font-serif); font-size: clamp(22px, 2.4vw, 32px); line-height: 1.5; }
+.lemon-cover .cover-description { width: min(430px, 100%); margin: 0 0 40px; color: #66705f; font-size: 14px; }
+.lemon-enter { position: static; display: inline-flex; margin-top: 0; }
 .lemon-enter > span:first-child { border-bottom-color: rgba(35,51,39,.3); color: #233327; }
 .lemon-enter .enter-arrow { background: #e4bd3b; color: #233327; }
 .lemon-enter:hover .enter-arrow { background: #d6a926; transform: translateX(5px); }
-.lemon-visual { display: flex; justify-content: center; }
-.lemon-body { position: relative; display: grid; place-items: center; width: min(370px, 32vw); min-width: 280px; aspect-ratio: 1 / 1.12; border-radius: 48% 52% 52% 48% / 55% 48% 55% 45%; background: linear-gradient(135deg, #f6d866, #e3b934 72%); }
-.lemon-body::before, .lemon-body::after { content: ''; position: absolute; width: 42px; height: 24px; background: #e0b531; }
-.lemon-body::before { left: -19px; top: 49%; border-radius: 100% 12% 12% 100%; }
-.lemon-body::after { right: -19px; top: 49%; border-radius: 12% 100% 100% 12%; }
-.lemon-body i { position: absolute; top: 50%; left: 50%; width: 1px; height: 78%; background: rgba(255,248,207,.48); transform-origin: top center; }
-.lemon-body i:nth-child(2) { transform: translate(-50%, -50%) rotate(30deg); }
-.lemon-body i:nth-child(3) { transform: translate(-50%, -50%) rotate(60deg); }
-.lemon-body i:nth-child(4) { transform: translate(-50%, -50%) rotate(90deg); }
-.lemon-body i:nth-child(5) { transform: translate(-50%, -50%) rotate(120deg); }
-.lemon-body i:nth-child(6) { transform: translate(-50%, -50%) rotate(150deg); }
-.lemon-body > span { position: relative; display: grid; place-items: center; width: 52%; aspect-ratio: 1; border-radius: 50%; background: rgba(255,248,215,.68); color: #6d5b17; font-family: var(--font-serif); font-size: 30px; }
+.lemon-visual { display: flex; justify-content: center; align-items: center; min-width: 0; }
+.lemon-photo { width: min(400px, 30vw); height: auto; animation: fade-up 900ms .65s both; }
 .lemon-footer { border-top-color: rgba(35,51,39,.12); color: #8a8d79; }
-@media (max-width: 800px) { .lemon-content { grid-template-columns: 1fr; gap: 45px; align-content: center; } .lemon-copy { max-width: 470px; } .lemon-visual { justify-content: flex-start; } .lemon-body { width: 250px; min-width: 250px; } .lemon-body > span { font-size: 23px; } }
-@media (max-width: 560px) { .lemon-dots { background-size: 30px 30px; } .lemon-content { gap: 30px; padding-top: 110px; padding-bottom: 90px; } .lemon-content h1 { font-size: clamp(86px, 24vw, 108px); } .lemon-subtitle { font-size: 23px; } .lemon-enter { margin-top: 0; } .lemon-body { width: 220px; min-width: 220px; } .lemon-footer { display: none; } }
+
+@media (max-width: 900px) {
+  .lemon-cover .cover-header { padding: 22px 26px; }
+  .lemon-cover .cover-content { grid-template-columns: minmax(0, 1fr); align-content: center; justify-items: stretch; gap: 34px; width: calc(100% - 52px); padding: 96px 0 72px; }
+  .lemon-copy { max-width: 520px; }
+  .lemon-cover .cover-content h1 { font-size: clamp(60px, 16vw, 128px); }
+  .lemon-visual { justify-content: center; }
+  .lemon-photo { width: min(210px, 44vw); }
+}
+@media (max-width: 560px) {
+  .lemon-dots { background-size: 30px 30px; }
+  .lemon-cover .cover-header { padding: 20px 22px; }
+  .lemon-cover .cover-github { font-size: 11px; }
+  .lemon-cover .cover-content { width: calc(100% - 44px); padding: 76px 0 56px; gap: 22px; }
+  .lemon-cover .cover-content h1 { font-size: clamp(52px, 15.5vw, 92px); margin-bottom: 16px; }
+  .lemon-subtitle { font-size: 21px; }
+  .lemon-cover .cover-description { margin-bottom: 30px; font-size: 13px; }
+  .lemon-photo { width: min(180px, 44vw); }
+  .lemon-footer { display: none; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

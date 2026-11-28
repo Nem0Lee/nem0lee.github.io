@@ -11,6 +11,7 @@ const { initTheme } = useTheme()
 const isCover = computed(() => route.meta.cover === true)
 
 useHead({
+  htmlAttrs: { lang: 'zh-CN' },
   titleTemplate: (title) => title ? `${title} · Nem0Lee` : 'Nem0Lee · 记录探索，保持好奇',
   meta: [
     { property: 'og:site_name', content: 'Nem0Lee' },
