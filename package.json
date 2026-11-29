@@ -4,9 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "predev": "node scripts/check-resume.mjs",
     "dev": "vite --host 127.0.0.1",
     "typecheck": "vue-tsc --noEmit",
-    "build": "npm run typecheck && vite-ssg build && node scripts/generate-feed.mjs",
+    "build": "node scripts/check-resume.mjs && npm run typecheck && vite-ssg build && node scripts/generate-feed.mjs",
     "preview": "vite preview --host 127.0.0.1"
   },
   "dependencies": {

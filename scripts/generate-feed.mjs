@@ -47,7 +47,7 @@ const rss = `<?xml version="1.0" encoding="UTF-8"?>
   </channel>
 </rss>`
 
-const staticRoutes = ['/', '/blog', '/articles', '/notes', '/about']
+const staticRoutes = ['/', '/blog', '/articles', '/notes', '/about', '/projects']
 const routes = [...staticRoutes, ...posts.map((post) => post.path), ...notes.map((note) => note.path)]
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

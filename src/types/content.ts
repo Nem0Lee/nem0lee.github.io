@@ -1,4 +1,15 @@
-export type ContentKind = 'post' | 'note'
+export type ContentKind = 'post' | 'note' | 'project'
+
+export interface ProjectEntry {
+  title: string
+  summary: string
+  period: string
+  stack: string[]
+  link?: string
+  repo?: string
+  order: number
+  slug: string
+}
 
 export interface Heading {
   id: string

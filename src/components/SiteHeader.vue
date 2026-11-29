@@ -9,6 +9,7 @@ const { isDark, toggleTheme } = useTheme()
 const navItems = [
   { label: '小记', to: '/articles', match: '/articles|/posts' },
   { label: '笔记', to: '/notes', match: '/notes' },
+  { label: '项目', to: '/projects', match: '/projects' },
   { label: '关于', to: '/about', match: '/about' },
 ]
 
@@ -29,8 +30,8 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
   <header class="site-header">
     <div class="header-inner">
       <RouterLink class="brand" to="/blog" aria-label="Nem0Lee 博客首页">
-        <span class="brand-mark">N0<span>.</span></span>
-        <span class="brand-copy">nem0lee<small>digital garden</small></span>
+        <img class="brand-lemon" src="/images/lemon.png" alt="" />
+        <span class="brand-copy">nem0lee</span>
       </RouterLink>
 
       <nav class="desktop-nav" aria-label="主导航">

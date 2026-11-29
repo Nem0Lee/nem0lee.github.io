@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import { useHead } from '@unhead/vue'
 import ArticleCard from '@/components/ArticleCard.vue'
 import NoteCard from '@/components/NoteCard.vue'
+import PlaceholderText from '@/components/PlaceholderText.vue'
 import { notes, posts } from '@/lib/content'
 
 const recentPosts = computed(() => posts.slice(0, 3))
@@ -19,7 +20,7 @@ useHead({
     <section class="simple-home-hero container">
       <p class="eyebrow"><span>NEMO</span> NOTES AND IDEAS</p>
       <h1>你好，我是 Nemo。</h1>
-      <p>这里保存我的小记、学习笔记，以及一些仍在慢慢生长的想法。</p>
+      <p><PlaceholderText text="一句话介绍这个博客，比如主要记什么内容" /></p>
     </section>
 
     <section class="simple-home-grid container">
@@ -47,7 +48,7 @@ useHead({
         <span class="aside-label">ABOUT ME</span>
         <h2>关于我</h2>
       </div>
-      <p>网络安全专业学生，关注 Web 安全、LLM Agent 与自动化安全测试。简历与联系方式也已合并到关于页面。</p>
+      <p><PlaceholderText text="两三句话写你是谁、在做什么" /></p>
       <RouterLink to="/about" class="text-link">了解更多 →</RouterLink>
     </section>
   </main>

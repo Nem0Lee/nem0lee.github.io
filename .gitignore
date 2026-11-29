@@ -3,6 +3,7 @@ dist/
 .vite/
 .vite-ssg-temp/
 .workbuddy/
+src/generated/
 generated-images/
 *.local
 .DS_Store

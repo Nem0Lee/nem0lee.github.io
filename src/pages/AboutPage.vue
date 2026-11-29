@@ -1,17 +1,11 @@
 <script setup lang="ts">
 import { useHead } from '@unhead/vue'
+import PlaceholderText from '@/components/PlaceholderText.vue'
+import { resumeMeta } from '@/generated/resume'
 
 useHead({ title: '关于我' })
 
-const skills = ['Web 渗透测试', 'LLM Agent', '自动化安全测试', 'Linux / Docker', 'Vue / TypeScript', 'Python']
-const projects = [
-  { name: '个人博客与数字花园', detail: 'Vue 3 + ViteSSG 静态网站，收录小记、笔记和个人简历，通过 GitHub Pages 自动部署。' },
-  { name: 'AI 安全研究实践', detail: '围绕 CyberStrikeAI、Cairn 等项目开展部署与实验，关注 LLM 驱动的安全测试流程。' },
-  { name: '漏洞复现与 CTF 建设', detail: '复现 Redis 相关实验、Dirty COW 等经典漏洞，参与 CTF 题目的构建和验证。' },
-]
-function printAbout() {
-  window.print()
-}
+const resumeSizeKb = Math.max(1, Math.round((resumeMeta.size ?? 0) / 1024))
 </script>
 
 <template>
@@ -22,37 +16,47 @@ function printAbout() {
         <div>
           <p class="eyebrow"><span>ABOUT</span> NEMO · NEM0LEE</p>
           <h1>你好，我是 Nemo。</h1>
-          <p>网络安全专业学生，关注 Web 安全、LLM Agent 与自动化安全测试。这里同时保留我的简短介绍、技能与项目经历。</p>
+          <p><PlaceholderText text="一两句话介绍你自己，例如方向、在学什么" /></p>
           <div class="about-actions">
             <a href="https://github.com/Nem0Lee" target="_blank" rel="noopener noreferrer" class="text-link">GitHub ↗</a>
-            <button type="button" class="text-link as-button" @click="printAbout">打印 / 保存 PDF</button>
           </div>
         </div>
       </header>
 
       <section class="about-simple-section">
         <h2>简介</h2>
-        <p>我习惯把学习过程记录下来：先验证，再整理成可读的内容。文章、笔记和简历都放在同一处，方便回顾，也方便持续修正。</p>
+        <p><PlaceholderText text="写一段更长一点的自我介绍，比如学习路线、最近在关注什么" /></p>
       </section>
 
       <section class="about-simple-section">
         <h2>技能</h2>
-        <div class="about-skill-list"><span v-for="skill in skills" :key="skill">{{ skill }}</span></div>
+        <div class="about-skill-list">
+          <PlaceholderText text="技能 1" />
+          <PlaceholderText text="技能 2" />
+          <PlaceholderText text="技能 3" />
+        </div>
       </section>
 
       <section class="about-simple-section">
-        <h2>项目与实践</h2>
-        <div class="about-project-list">
-          <div v-for="project in projects" :key="project.name" class="about-project">
-            <h3>{{ project.name }}</h3>
-            <p>{{ project.detail }}</p>
-          </div>
+        <h2>项目</h2>
+        <p>做过的东西单独放在项目页，保持这里简洁。</p>
+        <RouterLink to="/projects" class="text-link">查看项目 →</RouterLink>
+      </section>
+
+      <section class="about-simple-section">
+        <h2>简历</h2>
+        <div v-if="resumeMeta.exists" class="resume-ready">
+          <p>简历文件已就位（PDF · {{ resumeSizeKb }} KB），点击即可下载。</p>
+          <a href="/resume.pdf" download class="text-link">下载简历<span>↓</span></a>
+        </div>
+        <div v-else class="resume-missing">
+          <PlaceholderText text="把简历 PDF 放到 public/resume.pdf（文件名固定），push 一次后这里自动变成下载按钮" />
         </div>
       </section>
 
       <section class="about-simple-section about-contact-simple">
         <h2>联系</h2>
-        <p>目前公开联系方式主要保留 GitHub；更详细的简历信息会在补充真实资料后更新。</p>
+        <p><PlaceholderText text="邮箱或其他联系方式；不想公开就删掉这一节" /></p>
       </section>
     </div>
   </main>

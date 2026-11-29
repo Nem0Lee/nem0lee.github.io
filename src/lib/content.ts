@@ -21,7 +21,7 @@ import sql from 'highlight.js/lib/languages/sql'
 import typescript from 'highlight.js/lib/languages/typescript'
 import xml from 'highlight.js/lib/languages/xml'
 import yaml from 'highlight.js/lib/languages/yaml'
-import type { ContentEntry, ContentKind, Heading } from '@/types/content'
+import type { ContentEntry, ContentKind, Heading, ProjectEntry } from '@/types/content'
 
 const languages = { bash, c, cpp, css, diff, dockerfile, go, http, ini, java, javascript, json, nginx, python, rust, shell, sql, typescript, xml, yaml }
 Object.entries(languages).forEach(([name, language]) => hljs.registerLanguage(name, language))
@@ -130,6 +130,31 @@ export const notes = Object.entries(noteModules)
 
 export const allContent = [...posts, ...notes]
 export const featuredPost = posts.find((post) => post.featured) ?? posts[0]
+
+function parseProject(filePath: string, raw: string): ProjectEntry | null {
+  const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/)
+  if (!match) throw new Error(`Missing frontmatter: ${filePath}`)
+  const data = YAML.parse(match[1]) as Record<string, unknown>
+  if (data.draft === true) return null
+  const fileName = filePath.split('/').pop()?.replace(/\.md$/, '') ?? ''
+  return {
+    title: String(data.title ?? fileName),
+    summary: String(data.summary ?? ''),
+    period: String(data.period ?? ''),
+    stack: Array.isArray(data.stack) ? data.stack.map(String) : [],
+    link: data.link ? String(data.link) : undefined,
+    repo: data.repo ? String(data.repo) : undefined,
+    order: typeof data.order === 'number' ? data.order : 99,
+    slug: fileName,
+  }
+}
+
+const projectModules = import.meta.glob('/content/projects/**/*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>
+
+export const projects = Object.entries(projectModules)
+  .map(([path, raw]) => parseProject(path, raw))
+  .filter((entry): entry is ProjectEntry => entry !== null)
+  .sort((a, b) => a.order - b.order)
 
 export function getPost(slug: string) {
   return posts.find((post) => post.slug === slug)
