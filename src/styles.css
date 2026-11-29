@@ -603,13 +603,10 @@ svg { display: block; }
 .lemon-visual { display: flex; justify-content: center; align-items: center; min-width: 0; }
 .lemon-trigger { display: block; width: fit-content; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .lemon-trigger:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 6px; border-radius: 8px; }
-.lemon-trigger .lemon-photo { transition: transform 300ms cubic-bezier(.22,.61,.36,1); }
-.lemon-trigger:hover .lemon-photo { transform: scale(1.03); }
-.lemon-photo { width: min(400px, 30vw); height: auto; animation: fade-up 900ms .65s both; }
-.lemon-cover.flying .lemon-content { opacity: 0; transition: opacity 240ms ease; }
-.lemon-cover.flying .cover-header, .lemon-cover.flying .cover-footer { opacity: 0; transition: opacity 240ms ease; animation: none; }
-.lemon-flyer { will-change: transform; }
-.lemon-flyer img { width: 100%; height: auto; }
+.lemon-trigger .lemon-photo { transition: transform 300ms cubic-bezier(.22,.61,.36,1), filter 300ms ease; will-change: transform; }
+.lemon-trigger:hover .lemon-photo { transform: scale(1.07) rotate(-2deg); filter: drop-shadow(0 18px 22px rgba(35, 51, 39, .18)); }
+.lemon-trigger:active .lemon-photo { transform: scale(.97) rotate(0deg); filter: none; }
+.lemon-photo { width: min(400px, 30vw); height: auto; animation: fade-up 900ms .65s backwards; }
 .lemon-footer { border-top-color: rgba(35,51,39,.12); color: #8a8d79; }
 
 @media (max-width: 900px) {
